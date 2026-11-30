@@ -44,14 +44,18 @@ const envFilePath =
   : nodeEnv === 'production' ? ['.env.production', '.env']
   : ['.env'];
 
+// ServeStaticModule is not useful in a Vercel serverless environment — no
+// public directory is bundled and static serving should come from the separate
+// UI Vercel project. Skip it when VERCEL_SERVERLESS is set.
+const staticModule = process.env.VERCEL_SERVERLESS
+  ? []
+  : [ServeStaticModule.forRoot({ rootPath: join(__dirname, '..', 'public'), exclude: ['/api/(.*)'] })];
+
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true, envFilePath }),
     ThrottlerModule.forRoot([{ ttl: 60000, limit: 100 }]),
-    ServeStaticModule.forRoot({
-      rootPath: join(__dirname, '..', 'public'),
-      exclude: ['/api/(.*)'],
-    }),
+    ...staticModule,
     DatabaseModule,
     AuthModule,
     UsersModule,

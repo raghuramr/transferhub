@@ -15,6 +15,7 @@
     "start:prod": "node dist/main"
   },
   "dependencies": {
+    "@codegenie/serverless-express": "^4.0.3",
     "@anthropic-ai/sdk": "^0.36.3",
     "@azure/storage-blob": "^12.26.0",
     "@nestjs/common": "^10.4.15",
